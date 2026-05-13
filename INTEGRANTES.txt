@@ -1,0 +1,6 @@
+Versão do projeto JOVI Alive sem comentários em HTML, CSS e JavaScript.
+Thiago Gomes Nascimento 569436
+Gabriel Henrique Ongarelli Reis 572636
+Vinicius Scalone Ramires 573783
+Matheus de Amorim Brito RM572435
+Eduardo Felix Frois Silva 574103

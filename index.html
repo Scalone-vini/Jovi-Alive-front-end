@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>JOVI Alive — Sprint 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">📷</div>
+    <div><span>JOVI</span> Alive <small>Sprint 2</small></div>
+  </div>
+  <div class="htags">
+    <span class="htag ht-gold">ReplayLens</span>
+    <span class="htag ht-blue">FrameAI</span>
+    <span class="htag ht-teal">On-Device</span>
+    <span class="htag ht-purple">Sprint 2</span>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-text">
+    <div class="sprint-badge">
+      <div class="sprint-badge-dot"></div>
+      <span class="sprint-badge-txt">Sprint 2 · Front-End Design</span>
+    </div>
+    <h1><em>JOVI Alive</em> — a câmera que<br>captura o que você sentiu.</h1>
+    <p>ReplayLens guarda os últimos 5 segundos em memória. FrameAI escolhe o melhor frame automaticamente. Interface nova, mais rica, mais viva.</p>
+    <div class="hero-chips">
+      <span class="chip">HTML Semântico</span>
+      <span class="chip">Flexbox Layout</span>
+      <span class="chip">Camera2 API</span>
+      <span class="chip">Google ML Kit</span>
+      <span class="chip">LGPD Compliant</span>
+      <span class="chip">FIAP · 2026</span>
+    </div>
+  </div>
+</div>
+
+<nav class="page-nav" aria-label="Seções do projeto">
+  <button class="pnav-tab active" onclick="showPage('proto')">📱 Protótipo</button>
+  <button class="pnav-tab" onclick="showPage('features')">✨ Funcionalidades</button>
+  <button class="pnav-tab" onclick="showPage('designsystem')">🎨 Design System</button>
+  <button class="pnav-tab" onclick="showPage('ux')">🔄 Fluxo UX</button>
+</nav>
+
+<main class="page active" id="page-proto">
+  <div class="proto-layout">
+
+    
+    <section class="phone-col" aria-label="Protótipo navegável">
+      <div class="phone-lbl">Protótipo Navegável · 8 telas</div>
+      <div class="phone" role="img" aria-label="Simulação de tela de celular">
+        <div class="notch"></div>
+
+        
+        <div class="screen active" id="sc0" onclick="go(1)">
+          <div class="splash-icon">
+            <div class="cam-outer">
+              <div class="cam-lens"><div class="cam-dot"></div></div>
+            </div>
+          </div>
+          <div class="splash-name">JOVI Alive</div>
+          <div class="splash-tagline">Sistema Inteligente de Câmera</div>
+          <div class="splash-divider"></div>
+          <div class="splash-quote">"A câmera que captura o<br>que você sentiu, não<br>apenas o que você viu."</div>
+          <div class="splash-cta">Toque para começar</div>
+        </div>
+
+        
+        <div class="screen" id="sc_onboard">
+          <div class="ob-header">
+            <div class="ob-steps">
+              <div class="ob-step-dot on"></div>
+              <div class="ob-step-dot"></div>
+              <div class="ob-step-dot"></div>
+            </div>
+            <div class="ob-skip" onclick="go(2)">Pular →</div>
+          </div>
+          <div class="ob-content">
+            <div class="ob-icon-wrap">⏪</div>
+            <div class="ob-title">Nunca perca o momento</div>
+            <div class="ob-desc">O ReplayLens guarda os últimos 5 segundos em memória enquanto você vive o momento. Nada é gravado em disco sem você pedir.</div>
+          </div>
+          <div class="ob-footer">
+            <button class="ob-btn" onclick="go(2)">Próximo →</button>
+          </div>
+        </div>
+
+        
+        <div class="screen" id="sc1">
+          <div class="vf-bg"></div>
+          <div class="vf-scene"></div>
+          <div class="vf-grid">
+            <div class="vf-cell"></div><div class="vf-cell"></div><div class="vf-cell"></div>
+            <div class="vf-cell"></div><div class="vf-cell"></div><div class="vf-cell"></div>
+            <div class="vf-cell"></div><div class="vf-cell"></div><div class="vf-cell"></div>
+          </div>
+          <div class="vf-top">
+            <div class="alive-badge">
+              <div class="alive-dot"></div>
+              <span class="alive-txt">ALIVE · 5s</span>
+            </div>
+            <div class="vf-icons">
+              <div class="vf-icon">⚡</div>
+              <div class="vf-icon">☀</div>
+              <div class="vf-icon" style="font-size:9px;color:rgba(255,255,255,.4);">1×</div>
+            </div>
+          </div>
+          <div class="vf-rec">● REC</div>
+          <div class="vf-focus-wrap">
+            <div class="corner tl"></div>
+            <div class="corner tr"></div>
+            <div class="corner bl"></div>
+            <div class="corner br"></div>
+          </div>
+          <div class="vf-modes">
+            <div class="vmode" onclick="go(2)">Foto</div>
+            <div class="vmode active">Alive</div>
+            <div class="vmode" onclick="go(2)">Vídeo</div>
+          </div>
+          <div class="vf-bottom">
+            <div class="vf-side-btn" onclick="go(7)">🖼</div>
+            <div class="shutter" onclick="go(3)" aria-label="Disparar"></div>
+            <div class="vf-side-btn" style="border-radius:50%;">↺</div>
+          </div>
+        </div>
+
+        
+        <div class="screen" id="sc2">
+          <div class="fs-head">
+            <span class="fs-title">Escolha o frame</span>
+            <div class="fai-badge">
+              <div class="fai-dot"></div>
+              <span class="fai-txt">FrameAI ativo</span>
+            </div>
+          </div>
+          <div class="fs-preview">
+            <span class="fs-preview-txt">Preview do frame</span>
+            <div class="fs-badge-best">Melhor frame</div>
+            <div class="fs-caption">Foco: ótimo · Enquadramento: perfeito</div>
+          </div>
+          <div class="fs-strip-area">
+            <div class="fs-hint">FrameAI selecionou · arraste para outros</div>
+            <div class="fs-strip">
+              <div class="fthumb" onclick="selFrame(this)"></div>
+              <div class="fthumb" onclick="selFrame(this)"></div>
+              <div class="fthumb sel" onclick="selFrame(this)"><div class="ck">✓</div></div>
+              <div class="fthumb" onclick="selFrame(this)"></div>
+              <div class="fthumb" onclick="selFrame(this)"></div>
+            </div>
+          </div>
+          <div class="fs-actions">
+            <button class="btn-cancel" onclick="go(2)">Cancelar</button>
+            <button class="btn-use" onclick="go(4)">Usar este frame</button>
+          </div>
+        </div>
+
+        
+        <div class="screen" id="sc3" style="align-items:center;justify-content:center;">
+          <div class="ring"></div>
+          <div class="ld-title">FrameAI analisando...</div>
+          <div class="ld-steps">
+            <div class="ld-step">Detectando enquadramento ideal</div>
+            <div class="ld-step">Avaliando nitidez e foco</div>
+            <div class="ld-step">Comparando expressões faciais</div>
+            <div class="ld-step">Calculando qualidade de iluminação</div>
+          </div>
+          <button class="ld-cta" onclick="go(5)">Ver resultado →</button>
+        </div>
+
+        
+        <div class="screen" id="sc4">
+          <div class="res-head">
+            <span class="res-back" onclick="go(4)">← Voltar</span>
+            <span class="res-title">Foto salva ✓</span>
+            <span></span>
+          </div>
+          <div class="res-photo">
+            <span class="res-photo-txt">Sua foto perfeita</span>
+            <div class="res-ai-badge">
+              <div class="res-ai-dot"></div>
+              <span class="res-ai-txt">FrameAI · frame 3/5 · 94pts</span>
+            </div>
+            <div class="res-score">Qualidade: ótima</div>
+          </div>
+          <div class="res-caption">Capturado 3s antes do disparo · foco automático perfeito · sem configuração</div>
+          <div class="res-actions">
+            <button class="btn-edit">Editar</button>
+            <button class="btn-share" onclick="go(2)">Compartilhar</button>
+          </div>
+        </div>
+
+        
+        <div class="screen" id="sc_gallery">
+          <div class="gal-header">
+            <div class="gal-title">Meus Momentos</div>
+            <div class="gal-filters">
+              <div class="gal-filter on">Todos</div>
+              <div class="gal-filter">Alive</div>
+              <div class="gal-filter">Retratos</div>
+              <div class="gal-filter">Paisagens</div>
+            </div>
+          </div>
+          <div class="gal-grid">
+            <div class="gal-item"><div class="gal-item-ico">🌟</div><div class="gal-item-badge">94pts</div></div>
+            <div class="gal-item"><div class="gal-item-ico">📸</div><div class="gal-item-badge">88pts</div></div>
+            <div class="gal-item"><div class="gal-item-ico">🌄</div></div>
+            <div class="gal-item"><div class="gal-item-ico">🎉</div><div class="gal-item-badge">91pts</div></div>
+            <div class="gal-item"><div class="gal-item-ico">🏞</div></div>
+            <div class="gal-item"><div class="gal-item-ico">🤗</div><div class="gal-item-badge">87pts</div></div>
+            <div class="gal-item"><div class="gal-item-ico">🌇</div></div>
+          </div>
+          <div class="gal-footer">
+            <button class="btn-cancel" onclick="go(2)">← Câmera</button>
+            <button class="btn-use" onclick="go(7)">Ver Perfil</button>
+          </div>
+        </div>
+
+        
+        <div class="screen" id="sc_profile">
+          <div class="prof-cover">
+            <div class="prof-avatar-wrap">👤</div>
+          </div>
+          <div class="prof-body">
+            <div class="prof-name">Usuário JOVI</div>
+            <div class="prof-sub">Membro desde 2026 · FIAP</div>
+            <div class="prof-stats">
+              <div class="prof-stat">
+                <div class="prof-stat-val">142</div>
+                <div class="prof-stat-lbl">Momentos</div>
+              </div>
+              <div class="prof-stat">
+                <div class="prof-stat-val">91.3</div>
+                <div class="prof-stat-lbl">Score médio</div>
+              </div>
+              <div class="prof-stat">
+                <div class="prof-stat-val">38</div>
+                <div class="prof-stat-lbl">Alive</div>
+              </div>
+            </div>
+            <div class="prof-section-title">Melhores momentos</div>
+            <div class="prof-moments-grid">
+              <div class="prof-moment">🌟</div>
+              <div class="prof-moment">🎉</div>
+              <div class="prof-moment">🌄</div>
+              <div class="prof-moment">🤗</div>
+              <div class="prof-moment">🏞</div>
+              <div class="prof-moment">🌇</div>
+            </div>
+            <div class="prof-actions">
+              <button class="prof-btn" onclick="go(2)">📷 Câmera</button>
+              <button class="prof-btn" onclick="go(6)">🖼 Galeria</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="dots" id="dotrow" role="tablist" aria-label="Telas do protótipo">
+        <button class="dot on" onclick="go(0)" title="Splash" role="tab"></button>
+        <button class="dot" onclick="go(1)" title="Onboarding" role="tab"></button>
+        <button class="dot" onclick="go(2)" title="Viewfinder" role="tab"></button>
+        <button class="dot" onclick="go(3)" title="Frame Selector" role="tab"></button>
+        <button class="dot" onclick="go(4)" title="FrameAI" role="tab"></button>
+        <button class="dot" onclick="go(5)" title="Resultado" role="tab"></button>
+        <button class="dot" onclick="go(6)" title="Galeria" role="tab"></button>
+        <button class="dot" onclick="go(7)" title="Perfil" role="tab"></button>
+      </div>
+      <p style="font-size:10px;color:var(--g3);text-align:center;margin-top:4px;">Teclas ← → também navegam</p>
+    </section>
+
+    
+    <aside class="right-col" aria-label="Guia de apresentação">
+      <div class="panel-step" id="ps">Tela 1 / 8 · Splash</div>
+      <div class="panel-title" id="pt">Abertura — JOVI Alive</div>
+      <div class="panel-desc" id="pd">Deixe a splash aparecer, olhe para a banca por 2 segundos e comece a falar. Não toque ainda. O silêncio cria expectativa.</div>
+      <div class="panel-script">
+        <span class="panel-slabel">O que falar agora</span>
+        <span id="psc">"Imagina: você está com seus amigos, o momento perfeito acontece — e quando aperta o botão, já passou. A JOVI Alive foi feita pra isso nunca mais acontecer."</span>
+      </div>
+      <div class="pnav">
+        <button class="pnav-btn" onclick="prev()">← Anterior</button>
+        <button class="pnav-btn primary" onclick="next()">Próxima tela →</button>
+      </div>
+
+      
+      <div class="metrics" aria-label="Métricas técnicas">
+        <div class="metric">
+          <div class="metric-lbl">Buffer ReplayLens</div>
+          <div class="metric-val">5s</div>
+          <div class="metric-desc">Armazenado em RAM, on-device</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">FrameAI — análise</div>
+          <div class="metric-val">&lt;500ms</div>
+          <div class="metric-desc">Latência máxima aceitável</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">Bateria extra</div>
+          <div class="metric-val">&lt;6%</div>
+          <div class="metric-desc">vs. modo câmera padrão</div>
+        </div>
+        <div class="metric">
+          <div class="metric-lbl">Critérios FrameAI</div>
+          <div class="metric-val">4</div>
+          <div class="metric-desc">Enquadramento · Foco · Expressão · Luz</div>
+        </div>
+      </div>
+
+      
+      <section class="req-section" aria-label="Requisitos principais">
+        <div class="req-section-title">Requisitos principais</div>
+        <div class="req-list">
+          <article class="req-item">
+            <span class="req-badge rf-b">RF01</span>
+            <div>
+              <div class="req-content-title">Buffer de vídeo 5s em RAM</div>
+              <div class="req-content-desc">Câmera mantém buffer circular sem gravar em disco. Base do ReplayLens.</div>
+            </div>
+          </article>
+          <article class="req-item">
+            <span class="req-badge rf-b">RF04</span>
+            <div>
+              <div class="req-content-title">Análise automática por IA</div>
+              <div class="req-content-desc">FrameAI analisa e pontua todos os frames por 4 critérios objetivos.</div>
+            </div>
+          </article>
+          <article class="req-item">
+            <span class="req-badge rf-b">RF05</span>
+            <div>
+              <div class="req-content-title">Pré-seleção visual do melhor frame</div>
+              <div class="req-content-desc">Frame ideal marcado com borda dourada. Usuário confirma com 1 toque.</div>
+            </div>
+          </article>
+          <article class="req-item">
+            <span class="req-badge rnf-b">RNF04</span>
+            <div>
+              <div class="req-content-title">100% on-device — sem upload</div>
+              <div class="req-content-desc">Nenhuma imagem enviada externamente. LGPD garantida por design.</div>
+            </div>
+          </article>
+          <article class="req-item">
+            <span class="req-badge rn-b">RN01</span>
+            <div>
+              <div class="req-content-title">IA sugere, nunca decide</div>
+              <div class="req-content-desc">Controle final sempre com o usuário. IA é assistente, não substituta.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </aside>
+
+  </div>
+</main>
+
+<main class="page" id="page-features">
+  <h2 class="section-heading">Funcionalidades da <span>Sprint 2</span></h2>
+
+  <div class="feat-grid">
+    <article class="feat-card highlight">
+      <div class="feat-icon fi-gold">⏪</div>
+      <h3 class="feat-title">ReplayLens — Buffer Retroativo</h3>
+      <p class="feat-desc">O coração da JOVI Alive. A câmera grava silenciosamente os últimos 5 segundos em RAM circular. Quando o usuário pressiona disparar, o sistema recupera o buffer e analisa todos os frames.</p>
+      <span class="feat-tag tag-gold">Core Feature</span>
+    </article>
+
+    <article class="feat-card">
+      <div class="feat-icon fi-blue">🧠</div>
+      <h3 class="feat-title">FrameAI — Seleção Inteligente</h3>
+      <p class="feat-desc">Algoritmo de visão computacional avalia enquadramento, nitidez, expressão facial e iluminação. Pontuação de 0–100 em menos de 500ms. O melhor frame é pré-selecionado com borda dourada.</p>
+      <span class="feat-tag tag-blue">IA On-Device</span>
+    </article>
+
+    <article class="feat-card">
+      <div class="feat-icon fi-teal">🆕</div>
+      <h3 class="feat-title">Onboarding Interativo</h3>
+      <p class="feat-desc">Fluxo de 3 slides que educa o novo usuário sobre o ReplayLens e o FrameAI. Botão de "Pular" para usuários avançados. Interface com indicadores de progresso e animações suaves.</p>
+      <span class="feat-tag tag-teal">Novo na Sprint 2</span>
+    </article>
+
+    <article class="feat-card">
+      <div class="feat-icon fi-purple">🖼</div>
+      <h3 class="feat-title">Galeria de Momentos</h3>
+      <p class="feat-desc">Grade visual com destaque para a foto mais recente. Filtros por categoria (Alive, Retratos, Paisagens). Badge de pontuação FrameAI em cada imagem capturada com o modo Alive ativo.</p>
+      <span class="feat-tag" style="background:rgba(157,114,255,.1);color:#C4B5FD;border:1px solid rgba(157,114,255,.3);">Novo na Sprint 2</span>
+    </article>
+
+    <article class="feat-card">
+      <div class="feat-icon fi-green">👤</div>
+      <h3 class="feat-title">Tela de Perfil</h3>
+      <p class="feat-desc">Estatísticas do usuário: total de momentos capturados, score médio do FrameAI e quantas fotos usaram o modo Alive. Grade dos melhores momentos e atalhos rápidos para câmera e galeria.</p>
+      <span class="feat-tag tag-green">Novo na Sprint 2</span>
+    </article>
+
+    <article class="feat-card">
+      <div class="feat-icon fi-gold">🔒</div>
+      <h3 class="feat-title">Privacidade por Design</h3>
+      <p class="feat-desc">Nenhuma imagem sai do dispositivo. Buffer descartado da RAM após uso. Processamento 100% on-device com Google ML Kit. Compliance total com a LGPD e princípio de minimização de dados.</p>
+      <span class="feat-tag tag-gold">LGPD Compliant</span>
+    </article>
+  </div>
+</main>
+
+<main class="page" id="page-designsystem">
+  <h2 class="section-heading">Design System — <span>tokens visuais</span></h2>
+
+  <div class="ds-grid">
+    <section class="ds-card">
+      <h3 class="ds-card-title">Paleta de Cores</h3>
+      <div class="color-swatch-row" style="margin-bottom:20px;">
+        <div class="swatch" style="background:#C8841A;" title="#C8841A"><span class="swatch-tip">#C8841A</span></div>
+        <div class="swatch" style="background:#F5A623;" title="#F5A623"><span class="swatch-tip">#F5A623</span></div>
+        <div class="swatch" style="background:#08090F;" title="#08090F"><span class="swatch-tip">#08090F</span></div>
+        <div class="swatch" style="background:#13182A;" title="#13182A"><span class="swatch-tip">#13182A</span></div>
+        <div class="swatch" style="background:#4F8EF7;" title="#4F8EF7"><span class="swatch-tip">#4F8EF7</span></div>
+        <div class="swatch" style="background:#0FB8AB;" title="#0FB8AB"><span class="swatch-tip">#0FB8AB</span></div>
+        <div class="swatch" style="background:#2DD87A;" title="#2DD87A"><span class="swatch-tip">#2DD87A</span></div>
+        <div class="swatch" style="background:#9D72FF;" title="#9D72FF"><span class="swatch-tip">#9D72FF</span></div>
+      </div>
+      <div class="ds-row"><span class="ds-key">Alive Gold (primária)</span><span class="ds-val">#C8841A</span></div>
+      <div class="ds-row"><span class="ds-key">Alive Gold Light</span><span class="ds-val">#F5A623</span></div>
+      <div class="ds-row"><span class="ds-key">Background</span><span class="ds-val">#08090F</span></div>
+      <div class="ds-row"><span class="ds-key">Navy</span><span class="ds-val">#0D1120</span></div>
+      <div class="ds-row"><span class="ds-key">Card Surface</span><span class="ds-val">#13182A</span></div>
+      <div class="ds-row"><span class="ds-key">Border</span><span class="ds-val">#252D48</span></div>
+      <div class="ds-row"><span class="ds-key">Blue accent</span><span class="ds-val">#4F8EF7</span></div>
+      <div class="ds-row"><span class="ds-key">Teal accent</span><span class="ds-val">#0FB8AB</span></div>
+    </section>
+
+    <section class="ds-card">
+      <h3 class="ds-card-title">Tipografia</h3>
+      <div class="ds-row"><span class="ds-key">Display / Títulos</span><span class="ds-val">Syne · 800</span></div>
+      <div class="ds-row"><span class="ds-key">Corpo / Leitura</span><span class="ds-val">DM Sans · 400</span></div>
+      <div class="ds-row"><span class="ds-key">H1 hero</span><span class="ds-val">40px · 800</span></div>
+      <div class="ds-row"><span class="ds-key">H2 seção</span><span class="ds-val">20px · 800</span></div>
+      <div class="ds-row"><span class="ds-key">App name (splash)</span><span class="ds-val">28px · 800</span></div>
+      <div class="ds-row"><span class="ds-key">Screen header</span><span class="ds-val">14px · 800</span></div>
+      <div class="ds-row"><span class="ds-key">Body text</span><span class="ds-val">13px · 400</span></div>
+      <div class="ds-row"><span class="ds-key">Caption / badge</span><span class="ds-val">8–10px · 700</span></div>
+    </section>
+
+    <section class="ds-card">
+      <h3 class="ds-card-title">Componentes · medidas</h3>
+      <div class="ds-row"><span class="ds-key">Frame (phone)</span><span class="ds-val">278 × 556 px</span></div>
+      <div class="ds-row"><span class="ds-key">Border-radius phone</span><span class="ds-val">44px</span></div>
+      <div class="ds-row"><span class="ds-key">Card radius</span><span class="ds-val">14–16px</span></div>
+      <div class="ds-row"><span class="ds-key">Badge radius</span><span class="ds-val">20px (pill)</span></div>
+      <div class="ds-row"><span class="ds-key">Button height</span><span class="ds-val">38–40px</span></div>
+      <div class="ds-row"><span class="ds-key">Shutter button</span><span class="ds-val">66px × 66px</span></div>
+      <div class="ds-row"><span class="ds-key">Thumbnail frame</span><span class="ds-val">46px × 46px</span></div>
+      <div class="ds-row"><span class="ds-key">Corner bracket</span><span class="ds-val">11px · 1.5px stroke</span></div>
+    </section>
+
+    <section class="ds-card">
+      <h3 class="ds-card-title">Requisitos técnicos</h3>
+      <div class="ds-row"><span class="ds-key">Buffer RAM</span><span class="ds-val">5 segundos</span></div>
+      <div class="ds-row"><span class="ds-key">Latência buffer</span><span class="ds-val">&lt;100ms</span></div>
+      <div class="ds-row"><span class="ds-key">FrameAI análise</span><span class="ds-val">&lt;500ms</span></div>
+      <div class="ds-row"><span class="ds-key">Bateria adicional</span><span class="ds-val">&lt;6%</span></div>
+      <div class="ds-row"><span class="ds-key">Processamento</span><span class="ds-val">100% on-device</span></div>
+      <div class="ds-row"><span class="ds-key">Contraste mín.</span><span class="ds-val">WCAG AA 4.5:1</span></div>
+      <div class="ds-row"><span class="ds-key">Telas Sprint 2</span><span class="ds-val">8 telas</span></div>
+      <div class="ds-row"><span class="ds-key">Telas novas</span><span class="ds-val">3 (+Onboard, Galeria, Perfil)</span></div>
+    </section>
+  </div>
+</main>
+
+<main class="page" id="page-ux">
+  <h2 class="section-heading">Fluxo completo da experiência — <span>do momento à foto perfeita</span></h2>
+
+  <div class="flow-steps">
+    <article class="flow-step">
+      <div class="fs-num">01</div>
+      <div class="fs-name">Onboarding</div>
+      <div class="fs-desc">Novo usuário aprende o ReplayLens em 3 slides. Pode pular a qualquer momento. Acontece apenas na primeira abertura.</div>
+    </article>
+    <article class="flow-step">
+      <div class="fs-num">02</div>
+      <div class="fs-name">Modo Alive ativo</div>
+      <div class="fs-desc">Badge ALIVE·5s aparece discretamente. Buffer circular inicia em RAM silenciosamente sem gravar em disco.</div>
+    </article>
+    <article class="flow-step">
+      <div class="fs-num">03</div>
+      <div class="fs-name">Momento acontece</div>
+      <div class="fs-desc">Usuário vive o momento normalmente. Sem preparação, sem configuração. A câmera trabalha invisível.</div>
+    </article>
+    <article class="flow-step">
+      <div class="fs-num">04</div>
+      <div class="fs-name">Disparo retroativo</div>
+      <div class="fs-desc">Botão pressionado. Sistema recupera os 5s anteriores ao disparo automaticamente do buffer em RAM.</div>
+    </article>
+    <article class="flow-step">
+      <div class="fs-num">05</div>
+      <div class="fs-name">FrameAI analisa</div>
+      <div class="fs-desc">IA avalia todos os frames em &lt;500ms: enquadramento, nitidez, expressão e iluminação são pontuados.</div>
+    </article>
+    <article class="flow-step">
+      <div class="fs-num">06</div>
+      <div class="fs-name">Seletor de frames</div>
+      <div class="fs-desc">Melhor frame pré-selecionado (borda dourada). Usuário confirma ou troca com swipe — controle sempre com ele.</div>
+    </article>
+    <article class="flow-step">
+      <div class="fs-num">07</div>
+      <div class="fs-name">Foto final</div>
+      <div class="fs-desc">Alta resolução. Compartilhamento imediato. Buffer descartado da memória. Badge FrameAI na galeria.</div>
+    </article>
+    <article class="flow-step">
+      <div class="fs-num">08</div>
+      <div class="fs-name">Galeria & Perfil</div>
+      <div class="fs-desc">Usuário visualiza todos os momentos capturados, filtra por categoria e acompanha seu score médio no perfil.</div>
+    </article>
+    <article class="flow-step" style="visibility:hidden;"></article>
+  </div>
+</main>
+
+<section class="specs-section" aria-label="Tokens de design do sistema">
+  <div class="specs-section-title">Sprint 2 — resumo técnico e novidades</div>
+  <div class="specs-grid">
+    <div class="spec-card">
+      <div class="sc-title">Novas telas — Sprint 2</div>
+      <div class="sr"><span class="sk">Onboarding</span><span class="sv">3 slides educativos</span></div>
+      <div class="sr"><span class="sk">Galeria de Momentos</span><span class="sv">grade + filtros</span></div>
+      <div class="sr"><span class="sk">Tela de Perfil</span><span class="sv">stats + momentos</span></div>
+      <div class="sr"><span class="sk">Total de telas</span><span class="sv">8 (eram 5)</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="sc-title">Melhorias de design</div>
+      <div class="sr"><span class="sk">Tipografia</span><span class="sv">Syne + DM Sans</span></div>
+      <div class="sr"><span class="sk">Noise texture</span><span class="sv">overlay sutil</span></div>
+      <div class="sr"><span class="sk">Blur backdrop header</span><span class="sv">18px blur</span></div>
+      <div class="sr"><span class="sk">Gradiente nos botões</span><span class="sv">gold → goldL</span></div>
+      <div class="sr"><span class="sk">Animação fadeUp</span><span class="sv">entrada de seções</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="sc-title">HTML Semântico</div>
+      <div class="sr"><span class="sk">header, main, footer</span><span class="sv">✓</span></div>
+      <div class="sr"><span class="sk">nav, section, article</span><span class="sv">✓</span></div>
+      <div class="sr"><span class="sk">aside, h1–h3</span><span class="sv">✓</span></div>
+      <div class="sr"><span class="sk">aria-label, role</span><span class="sv">✓</span></div>
+      <div class="sr"><span class="sk">button com aria</span><span class="sv">✓</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="sc-title">Flexbox Model</div>
+      <div class="sr"><span class="sk">Layout principal</span><span class="sv">flex row + wrap</span></div>
+      <div class="sr"><span class="sk">Header</span><span class="sv">flex space-between</span></div>
+      <div class="sr"><span class="sk">Métricas</span><span class="sv">grid 2col (fallback flex)</span></div>
+      <div class="sr"><span class="sk">Botões de ação</span><span class="sv">flex + gap</span></div>
+      <div class="sr"><span class="sk">Hero chips</span><span class="sv">flex wrap</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <b>JOVI Alive</b> · ReplayLens + FrameAI · Engenharia de Software · FIAP · Challenge 2026 · <b>Sprint 2</b>
+  </div>
+  <div class="footer-right">
+    Thiago Gomes · Gabriel Ongarelli · Vinicius Ramires · Matheus Brito · Eduardo Silva
+  </div>
+</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
